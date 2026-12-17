@@ -1,0 +1,16 @@
+[package]
+name = "my_bevy_3d_game"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+bevy = "0.20.1"
+
+# Light optimization for your own code in dev builds
+[profile.dev]
+opt-level = 1
+
+# Required on Windows for dynamic linking (prevents the 65,535 exported symbol limit)
+# and keeps 3D frame rates smooth in debug builds
+[profile.dev.package."*"]
+opt-level = 3

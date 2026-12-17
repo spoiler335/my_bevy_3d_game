@@ -1,0 +1,65 @@
+# --- Rust / Cargo build outputs ---
+# Never commit target/ (Bevy builds easily grow to 5-15 GB)
+target/
+**/*.rs.bk
+*.pdb
+
+# NOTE: Do NOT ignore Cargo.lock for a game (binary crate).
+# Committing Cargo.lock guarantees reproducible builds across machines.
+
+# Optional: Uncomment the line below if you want others on Windows to build
+# without installing cargo-binutils / rust-lld.exe first.
+# .cargo/config.toml
+
+# --- Profiling, crashes & logs ---
+*.log
+*.profraw
+*.profdata
+*.tracy
+flamegraph.svg
+perf.data
+perf.data.old
+
+# --- Release / Web export folders ---
+dist/
+out/
+wasm/
+
+# --- 3D Art & Level Editor backups ---
+# Blender backup files
+*.blend1
+*.blend2
+# TrenchBroom / map editor autosaves
+*.autosave
+*.map.autosave
+
+# --- VS Code & other IDEs ---
+# Ignore local IDE state, but keep shared workspace settings
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+.idea/
+.vs/
+*.swp
+*.swo
+
+# --- OS generated files ---
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+# Linux
+*~
+
+# --- Environment / Secrets ---
+.env
+.env.*
+!.env.example
